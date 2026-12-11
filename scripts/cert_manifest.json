@@ -1,0 +1,66 @@
+{
+  "ast_audit": "PASS (0 float literals, 0 float() calls, 0 banned imports)",
+  "cert1_beta2_hellinger": {
+    "H2_archimedes_22_7_exact_zero_at_half": true,
+    "H2_bernstein_subintervals": 8,
+    "H2_min_bernstein_coeff_gt_0": "39823/1000000",
+    "H3_identity_verified": true,
+    "H3_min_cubic_factor_on_0_1": 17
+  },
+  "cert2_constants": {
+    "I_bes2_hi": "1156637619/100000000",
+    "I_bes4_hi": "45881159/3125000",
+    "I_sinc3_hi": "657973627/50000000",
+    "cos_pi_7_hi": "900969/1000000",
+    "j0_1_bracket": "['96193/40000', '1202413/500000']",
+    "j1_1_bracket": "['766341/200000', '1915853/500000']",
+    "pi_hi": "314159265359/100000000000",
+    "pi_lo": "3141592653589/1000000000000"
+  },
+  "cert3_euclidean_komlos": {
+    "k2_bes_pb_zshift": {
+      "C_cert": "979/100",
+      "a": "1/50",
+      "h_star_lo": "1000661/500000"
+    },
+    "k2_beta2_tj_univ": {
+      "C_cert": "971/100",
+      "a": "0",
+      "h_star_lo": "2000929/1000000"
+    },
+    "k2_beta2_wh_zshift": {
+      "C_cert": "239/25",
+      "a": "1/50",
+      "h_star_lo": "2000303/1000000"
+    },
+    "k3_beta2_wh_zshift": {
+      "C_cert": "207/20",
+      "a": "1/50",
+      "h_star_lo": "2000049/1000000"
+    },
+    "k3_sinc_pb_zshift": {
+      "C_cert": "209/20",
+      "a": "1/50",
+      "h_star_lo": "125123/62500"
+    },
+    "k4_bes_pb_zshift": {
+      "C_cert": "221/20",
+      "a": "1/50",
+      "h_star_lo": "31296/15625"
+    }
+  },
+  "cert4_bnb_and_root_of_unity": {
+    "Udisc3_M28_mean_ov_lo": "1431/1600",
+    "Udisc3_bnb_1line_cert": "5187/100",
+    "Udisc3_bnb_vertex_max_M28_cert": "254/5",
+    "all_odd_q_bnb_alpha_ub": "41/100",
+    "all_odd_q_bnb_nodes": 3962,
+    "all_odd_q_bnb_thresh_hi": "960469/1000000",
+    "all_odd_q_uniform_C_cert": "14549/100",
+    "mu3_R": "9/2",
+    "mu3_bnb_alpha_ub": "71/200",
+    "mu3_bnb_nodes": 4690,
+    "mu3_bnb_thresh_hi": "893729/1000000"
+  },
+  "script_sha256": "310e24c99fae11518edf5d8a4e5bdd4781bcedba802bd118de6ceb6269bf6ecb"
+}

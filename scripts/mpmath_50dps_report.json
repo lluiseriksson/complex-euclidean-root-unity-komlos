@@ -1,0 +1,27 @@
+{
+  "k2_beta2_wh_zshift": {
+    "C": "9.52",
+    "h_star_50dps": "2.00065084359"
+  },
+  "k3_beta2_wh_zshift": {
+    "C": "10.285",
+    "h_star_50dps": "2.00083195709"
+  },
+  "k2_beta2_tj_univ": {
+    "C": "9.65",
+    "h_star_50dps": "2.00053402354"
+  },
+  "k2_bes_pb_zshift": {
+    "C": "9.715",
+    "h_star_50dps": "2.00057099035"
+  },
+  "k3_sinc_pb_zshift": {
+    "C": "10.365",
+    "h_star_50dps": "2.00078968118"
+  },
+  "k4_bes_pb_zshift": {
+    "C": "10.95",
+    "h_star_50dps": "2.0009381814"
+  },
+  "gamma_PH_unif_50dps": "5.74599132536"
+}

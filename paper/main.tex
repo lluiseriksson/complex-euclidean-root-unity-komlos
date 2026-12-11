@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Uniform Dimension-Free Odd Root-of-Unity Komlos Bounds and All-Block-Dimension Euclidean Discrepancy},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\cdisc}{\mathrm{cdisc}}
+\newcommand{\Vdisc}{\mathrm{Vdisc}}
+\newcommand{\Gdisc}{\mathrm{Gdisc}}
+\newcommand{\Udisc}{\mathrm{Udisc}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\Area}{\mathrm{Area}}
+\newcommand{\conv}{\mathrm{conv}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+
+\title{\textbf{Uniform Dimension-Free Root-of-Unity Koml\'os Bounds\\
+and Sharp All-Block-Dimension Euclidean Discrepancy via\\
+Brunn--Minkowski Fiber Lifts and Ball-Beta Hellinger Monotonicity}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the Koml\'os conjecture for $q$-th root-of-unity discrepancy $\Udisc_q(C)$ across \emph{all} integers $q \ge 2$—including odd $q \ge 3$, where $-1 \notin \mu_q$ and real-sign methods do not apply—and establish sharp all-block-dimension Euclidean $\ell_\infty^m(\ell_2^k)$ Koml\'os bounds.
+First, we introduce a \emph{Brunn--Minkowski $k$-dimensional fiber epigraph lift} equipped with auxiliary radial weight $k h^{k-1}\,dh$, which propagates pointwise translation-loss contraction across arbitrary non-symmetric finite color sets $S \subset \Omega \subset \R^k$ whenever the average shift overlap exceeds $\frac{k+1}{k}\alpha(\Omega,S)^{1/k}$.
+Applying this lift to balanced triples $\{1, e^{\pm 2\pi i a/q}\} \subset \mu_q$ ($a = \lfloor (q+2)/3\rfloor$) inside zero-barycenter inverted triangles at scale $R = 9/2$, and certifying the convex-avoidance ratio $\alpha(\Omega_q, S)$ via an exhaustive, zero-float exact-$\Q$ 3D/4D branch-and-bound over all triples of separating half-planes ($4{,}690$ nodes for $q=3$ certifying $\alpha \le 355/1000$; $3{,}962$ nodes uniformly across all odd $q \ge 3$ certifying $\alpha \le 41/100 < 4/9$), we obtain the first dimension-free bounds for odd roots of unity:
+\[
+\Udisc_{3r}(C) \le \frac{254}{5} = 50.8 \quad (\le 51.87\text{ via 1-line Jensen}),
+\qquad
+\sup_{q \ge 2}\,\sup_{m,n \ge 1}\,\sup_{C \in \mathcal{C}(m,n)} \Udisc_q(C) \le 146,
+\]
+resolving Open Problem~2 of Guillen and Kobzar (\texttt{arXiv:2609.15071}).
+Second, for all-block-dimension Euclidean vector balancing $\ell_\infty^m(\ell_2^k)$, where orthonormal single-block vectors and real coordinate splitting already imply $\sqrt{k} \le K_{\ell_\infty^m(\ell_2^k)} \le 6.839\sqrt{k}$, equipping each block with the $k$-ball Dirichlet ground-state density and a three-line Plancherel--Bernoulli Hellinger estimate yields the completely self-contained analytic bound $K_{\ell_\infty^m(\ell_2^k)} \le 6 j_{\frac{k}{2}-1,1}/\sqrt{k} \sim 3\sqrt{k}$, sharpened by the $z$-shifted epigraph lift to
+\[
+K_{\ell_\infty^m(\ell_2^k)} \le 5.746\,\frac{j_{\frac{k}{2}-1,1}}{\sqrt{k}} \sim 2.873\sqrt{k}
+\qquad (2.855\sqrt{k}\text{ with }z\text{-shift}),
+\]
+improving the asymptotic prefactor by $2.40\times$ over real coordinate splitting and certifying $K_{\ell_\infty^m(\ell_2^4)} \le 11.05$ (quaternionic $\HH^m$, vs.\ $13.678$).
+Third, for the polynomial ball-Beta densities $q_k^{(2)}(w) \propto (1-|w|^2)^2\one_{|w|<1}$ ($I_{\mathrm{dir}} = 2(k+4)$), we derive exact closed-form Hellinger affinities for $k=2,3$ and prove $H_2(\delta) \ge e^{-3\delta^2/2}$ and $H_3(\delta) \ge e^{-7\delta^2/4}$ on $[0,1]$ via an Archimedes-tight degree-$6$ Bernstein certificate and a one-line degree-$8$ factorization. Together with weighted Cauchy--Schwarz Hellinger overlap and a universal six-line Tilted--Jensen inequality, this certifies $K_{\ell_\infty^m(\ell_2^2)} \le 239/25 = 9.56$ ($\le 9.52$ at $50$-dps)—the first direct complex bound to beat real coordinate splitting ($\sqrt{2}\,C_{24} \approx 9.6716$) as well as Guillen--Kobzar's $92\sqrt{2} \approx 130.11$—and $K_{\ell_\infty^m(\ell_2^3)} \le 207/20 = 10.35$ (vs.\ $11.845$).
+All rational certificates are verified by an AST-audited zero-float Python script, independent $50$-digit arithmetic, an $8$-test adversarial suite, and $12$ standalone \texttt{Init}-only Lean~4.36.0 theorems with zero \texttt{sorryAx}, zero \texttt{Classical.choice}, and zero \texttt{Lean.ofReduceBool}.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The classic Koml\'os conjecture, recently proved by Guo, Fang, and Lu~\cite{guo2026vector} with $C \le 3\sqrt{2\pi} \approx 7.52$, states that for every real matrix $A \in \mathcal{A}(m,n) \subset \R^{m\times n}$ with columns of Euclidean norm at most $1$, there exist signs $\varepsilon \in \{-1,1\}^n$ such that $\|A\varepsilon\|_\infty \le C$. Building on the convex epigraph lifting framework of Banaszczyk~\cite{banaszczyk1998} and Guo--Fang--Lu~\cite{guo2026vector} and the cosine-transform Fourier comparison of Akbas and Sra~\cite{akbas2026tighter} ($C \le 6.9013$), Eriksson~\cite{eriksson2026komlos} introduced the $z$-shifted fiber-weighted epigraph lift to sharpen the real Koml\'os constant to $C_{24} \le 6.83885$.
+
+In parallel, Guillen and Kobzar~\cite{guillen2026complex} initiated the study of the \emph{complex Koml\'os problem} and its root-of-unity discretizations. Let $\mathcal{C}(m,n)$ denote the set of complex matrices $C \in \C^{m\times n}$ with columns of $\ell_2$ norm at most $1$, let $\T = \{z \in \C : |z|=1\}$, and for any integer $q \ge 2$ let $\mu_q := \{1, e^{2\pi i/q}, \dots, e^{2\pi i(q-1)/q}\}$ be the group of $q$-th roots of unity. Define the complex and $q$-th root-of-unity discrepancies
+\[
+\cdisc(C) := \min_{z \in \T^n} \|Cz\|_\infty, \qquad
+\Udisc_q(C) := \min_{z \in (\mu_q)^n} \|Cz\|_\infty.
+\]
+Using a Burkholder Bellman-function method, Guillen and Kobzar~\cite{guillen2026complex} proved $\cdisc(C) \le 92\sqrt{2} \approx 130.1076$ and posed as Open Problem~2~\cite[Section~1.3]{guillen2026complex} the Koml\'os problem for $\Udisc_q(C)$. For \emph{even} $q = 2r$, $\{-1,+1\} \subseteq \mu_{2r}$, so splitting $C \in \C^{m\times n}$ into its $2m$ real and imaginary rows immediately yields the coordinate-splitting baseline $\cdisc(C) \le \Udisc_{2r}(C) \le \sqrt{2}\,C_{24} \approx 9.6716$. By contrast, for every \emph{odd} $q \ge 3$ (starting with the cube roots of unity $\mu_3 = \{1,\omega,\omega^2\}$), we have $-1 \notin \mu_q$: real-sign Koml\'os theorems do not apply at all (not even to real matrices, since $\mathrm{Re}(\mu_3) = \{1, -1/2\}$ is asymmetric), and no finite dimension-free bound on $\Udisc_q(C)$ for odd $q \ge 3$ was previously known.
+
+More generally, for any block dimension $k \ge 1$, let $\mathcal{B}_k(m,n)$ denote the set of $m$-block tuples $v_1,\dots,v_n \in (\R^k)^m$ with $\|v_j\|_2 = (\sum_{i=1}^m \|v_{j,i}\|_2^2)^{1/2} \le 1$, and define the \emph{all-block-dimension Euclidean Koml\'os constant}
+\[
+K_{\ell_\infty^m(\ell_2^k)} := \sup_{m,n \ge 1}\;\sup_{v_1,\dots,v_n \in \mathcal{B}_k(m,n)}\;\min_{\varepsilon \in \{-1,1\}^n}\;\max_{1 \le i \le m}\;\Bigl\|\sum_{j=1}^n \varepsilon_j v_{j,i}\Bigr\|_2.
+\]
+Here $k=1$ is $C_{24}$, $k=2$ governs complex Koml\'os matrices under real signs (so $\cdisc(C) \le \Udisc_{2r}(C) \le K_{\ell_\infty^m(\ell_2^2)}$), $k=3$ is 3D Euclidean balancing, and $k=4$ is quaternionic balancing over $\HH^m$. Coordinate splitting gives $K_{\ell_\infty^m(\ell_2^k)} \le \sqrt{k}\,C_{24} \approx 6.839\sqrt{k}$ ($9.6716$ for $k=2$, $11.845$ for $k=3$, $13.678$ for $k=4$), paying a $\sqrt{k}$ penalty because the $\ell_\infty$ box $[-L,L]^k$ inscribes a ball of radius $\sqrt{k}\,L$.
+
+\subsection{Main Results}
+
+Our two core methodological contributions—the Brunn--Minkowski $k$-dimensional fiber lift with exact-$\Q$ 4D branch-and-bound avoidance certification, and ball-geometry Hellinger monotonicity on $B_1^k$—yield the certified bounds summarized in Table~\ref{tab:summary}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Problem / Quantity} & \textbf{Prior Best / Baseline} & \textbf{Exact-$\Q$ Cert} & \textbf{50-dps / Comparison} \\
+\midrule
+Cube roots $\Udisc_{3r}(C)$ ($r \ge 1$) & \emph{No finite bound} & $\le 254/5 = \mathbf{50.8}$ & $\le 51.87$ (1-line Jensen) \\
+All roots $\sup_{q \ge 2}\Udisc_q(C)$ (incl.\ odd) & \emph{No finite bound} & $\le \mathbf{146}$ (BnB $3{,}962$ nodes) & Uniform in $q, m, n$ \\
+All-$k$ $K_{\ell_\infty^m(\ell_2^k)}$ ($k \ge 1$) & $6.839\sqrt{k}$ (split) & $\le 6\,j_{\frac{k}{2}-1,1}/\sqrt{k}$ (analytic) & $\le \mathbf{2.855\sqrt{k}}$ ($2.40\times$ sharper) \\
+Quaternionic $\HH^m$, $K_{\ell_\infty^m(\ell_2^4)}$ & $2 C_{24} \approx 13.678$ & $\le 221/20 = \mathbf{11.05}$ & $\le \mathbf{10.95}$ (Plancherel $J_1^2$) \\
+3D Euclidean $K_{\ell_\infty^m(\ell_2^3)}$ & $\sqrt{3}C_{24} \approx 11.845$ & $\le 207/20 = \mathbf{10.35}$ & $\le \mathbf{10.285}$ (Beta $p=2$) \\
+Complex $\cdisc(C) \le K_{\ell_\infty^m(\ell_2^2)}$ & $130.11$~\cite{guillen2026complex} / $9.6716$ (split) & $\le 239/25 = \mathbf{9.56}$ & $\le \mathbf{9.52}$ (beats splitting) \\
+Even roots $\Udisc_{2r}(C)$ ($r \ge 1$) & $9.6716$ (split via $C_{24}$) & $\le 239/25 = \mathbf{9.56}$ & $\le \mathbf{9.52}$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of certified discrepancy bounds compared with prior literature and the real coordinate-splitting baseline $\sqrt{k}\,C_{24}$ ($C_{24} \le 6.83885$~\cite{eriksson2026komlos}).}
+\label{tab:summary}
+\end{table}
+
+\begin{theorem}[Brunn--Minkowski $k$-Dimensional Fiber Epigraph Lift]\label{thm:bm-lift}
+Let $\Omega \subset \R^k$ be a bounded open convex set with barycenter $\int_\Omega s\,ds = 0$ and volume $V_\Omega = \vol_k(\Omega) > 0$. Let $S \subset \Omega$ be a finite target set, and let
+\[
+\alpha(\Omega, S) := \sup\Bigl\{\frac{\vol_k(J)}{V_\Omega} : J \subset \Omega\text{ open, convex, } J \cap S = \emptyset\Bigr\}
+\]
+be its maximum convex avoidance ratio. Let $K \subset \R^d$ be a bounded open convex set supporting an even log-concave probability density $p$ with $\int_K p|\log p| < \infty$. Assume $u_1,\dots,u_n : \R^k \to \R^d$ are linear maps such that for every $j \in \{1,\dots,n\}$,
+\begin{equation}\label{eq:bm-overlap-cond}
+\mathcal{O}_{p,\Omega}(u_j) := \frac{1}{V_\Omega^2}\int_\Omega\int_\Omega \bigl(1 - \dTV(p,\, p(\cdot - u_j(s_1 - s_2)))\bigr)\,ds_1\,ds_2
+\;\ge\; \frac{k+1}{k}\,\alpha(\Omega, S)^{1/k}.
+\end{equation}
+Then there exist $s_1,\dots,s_n \in S$ such that $\sum_{j=1}^n u_j(s_j) \in K$.
+\end{theorem}
+
+\begin{theorem}[First Dimension-Free Odd and Uniform All-$q$ Root-of-Unity Koml\'os Bounds]\label{thm:udisc}
+For every integer $q \ge 2$, every $m,n \ge 1$, and every complex Koml\'os matrix $C \in \mathcal{C}(m,n)$:
+\begin{enumerate}
+\item \emph{(Even $q$)} If $2 \mid q$, then $\Udisc_q(C) \le 239/25 = 9.56$ ($\le 9.52$ at $50$-dps).
+\item \emph{(Multiples of $3$, including cube roots $\mu_3$)} On the centered inverted equilateral triangle $-T_{9/2} = \conv(-\frac{9}{2}\mu_3)$, an exact-$\Q$ 3D branch-and-bound ($4{,}690$ nodes) certifies $\alpha(-T_{9/2}, \mu_3) \le 355/1000$ (within $0.0039$ of the corner triangle $256/729 \approx 0.35117$), giving threshold $\theta_3 \le 894/1000 < 1$ and, for every $3 \mid q$,
+\[
+\Udisc_q(C) \le \Udisc_3(C) \le \frac{254}{5} = 50.8
+\qquad (\le 51.87\text{ via 1-line Jensen--Plancherel}).
+\]
+\item \emph{(Uniform bound for all integers $q \ge 2$, including all odd $q \ge 3$)} For every odd $q \ge 3$, setting $a = \lfloor (q+2)/3 \rfloor$ places $2\pi a/q \in [2\pi/3, 6\pi/7]$ and $c_q := -\cos(2\pi a/q) \in [\frac{1}{2}, \cos(\frac{\pi}{7})] \subset [\frac{1}{2}, \frac{901}{1000}]$. On the zero-barycenter inverted triangle $\Omega_q$ at scale $R = 9/2$, an exact-$\Q$ 4D branch-and-bound ($3{,}962$ nodes) certifies $\alpha(\Omega_q, \{1, e^{\pm 2\pi i a/q}\}) \le 41/100 < 4/9$ uniformly across all $c \in [1/2, 901/1000]$ (within $0.0043$ of the AM--GM trapezoid $1 - 4b_1^2 \approx 0.40578$), yielding
+\[
+\sup_{q \ge 2}\,\sup_{m,n \ge 1}\,\sup_{C \in \mathcal{C}(m,n)} \Udisc_q(C) \le \mathbf{146}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp All-$k$ Plancherel--Bernoulli Euclidean Koml\'os Bound]\label{thm:allk}
+For every block dimension $k \ge 1$, let $j_{\nu,1}$ be the first positive zero of the Bessel function $J_\nu$ with $\nu = \frac{k}{2}-1$. While orthonormal single-block vectors and real coordinate splitting already imply $\sqrt{k} \le K_{\ell_\infty^m(\ell_2^k)} \le 6.839\sqrt{k}$, ball-Dirichlet ground states yield the completely self-contained analytic bound
+\[
+K_{\ell_\infty^m(\ell_2^k)} \;\le\; 6\,\frac{j_{\frac{k}{2}-1,1}}{\sqrt{k}} \;\sim\; 3\sqrt{k},
+\]
+sharpened via exact Hellinger integration to $\gamma_{\mathrm{PH}}\,j_{\frac{k}{2}-1,1}/\sqrt{k}$ with $\gamma_{\mathrm{PH}} = 5.745992\ldots < 5.746$ (and $\gamma_{\mathrm{PH}}^{(z)} < 5.710$ with the $z$-shifted lift at $a=1/50$, giving $(2.855 + o(1))\sqrt{k}$, a $2.40\times$ asymptotic prefactor improvement over coordinate splitting). Zero-float rational certification (with $50$-digit values in parentheses) yields
+\begin{align*}
+K_{\ell_\infty^m(\ell_2^2)} &\le \frac{979}{100} = 9.79\;\;(9.715), &
+K_{\ell_\infty^m(\ell_2^3)} &\le \frac{209}{20} = 10.45\;\;(10.365), \\
+K_{\ell_\infty^m(\ell_2^4)} &\le \frac{221}{20} = 11.05\;\;(10.95).
+\end{align*}
+\end{theorem}
+
+\begin{theorem}[Exact Ball-Beta $p=2$ Complex and 3D Euclidean Koml\'os Bounds]\label{thm:beta2}
+Using the log-concave polynomial ball-Beta densities $q_k^{(2)}(w) \propto (1-|w|^2)^2\one_{|w|<1}$ on $B_1^k$ with the $z$-shifted epigraph lift ($a = 1/50$) and weighted Cauchy--Schwarz Hellinger overlap:
+\begin{enumerate}
+\item For every complex Koml\'os matrix $C \in \mathcal{C}(m,n)$ and every even $q = 2r \ge 2$,
+\begin{align*}
+\cdisc(C) \le \Udisc_{2r}(C) &\le \min_{\varepsilon \in \{-1,1\}^n}\|C\varepsilon\|_\infty \\
+&\le K_{\ell_\infty^m(\ell_2^2)} \le \frac{239}{25} = 9.56
+\qquad (\le 9.52\text{ at }50\text{-dps}),
+\end{align*}
+improving on both Guillen--Kobzar's $92\sqrt{2} \approx 130.11$ and the real coordinate-splitting baseline $\sqrt{2}\,C_{24} \approx 9.6716$.
+\item For every 3D Euclidean Koml\'os system $v_1,\dots,v_n \in \mathcal{B}_3(m,n)$,
+\[
+K_{\ell_\infty^m(\ell_2^3)} \le \frac{207}{20} = 10.35
+\qquad (\le 10.285\text{ at }50\text{-dps; vs.\ }11.845\text{ splitting}).
+\]
+\item The universal six-line Tilted--Jensen overlap bound (Lemma~\ref{lem:weighted-hellinger-tj}) with uniform lift ($a=0$) independently certifies $K_{\ell_\infty^m(\ell_2^2)} \le 971/100 = 9.71$ ($\le 9.65$ at $50$-dps).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+For real matrices $A \in \mathcal{A}(m,n)$, note that the rank-$1$ covariance $\Sigma = \varepsilon\varepsilon^\top$ (where $\|A\varepsilon\|_\infty \le C_{24}$) immediately gives $\Gdisc(A) \le \E|g|\,\|A\varepsilon\|_\infty = \sqrt{2/\pi}\,C_{24} \approx 5.46$, already improving on $\sqrt{2}\,\Vdisc_2(A)$ and Guillen--Kobzar's $\Gdisc(A) \le 92$; accordingly we focus on genuinely complex, higher-block-$k$, and odd root-of-unity discrepancies where real-sign reductions fail or lose a $\sqrt{k}$ factor.
+\end{remark}
+
+\section{Analytic Hellinger and Overlap Lemmas}\label{sec:analytic}
+
+For two probability densities $p, \tilde{p}$ on $\R^d$, let $H(p,\tilde{p}) := \int \sqrt{p\,\tilde{p}}$ be their Hellinger affinity and $\dTV(p,\tilde{p}) = \frac{1}{2}\|p-\tilde{p}\|_1 = 1 - \int \min(p,\tilde{p})$ their total-variation distance.
+
+\subsection{Weighted Cauchy--Schwarz Hellinger and Universal Six-Line Tilted--Jensen Bounds}
+
+\begin{lemma}[Weighted Hellinger Overlap and Universal Six-Line Tilted--Jensen]\label{lem:weighted-hellinger-tj}
+Let $p = \bigotimes_{i=1}^m q_i$ and $\tilde{p} = \bigotimes_{i=1}^m \tilde{q}_i$ be product probability densities on $\R^d = \prod_{i=1}^m \R^{k_i}$, with coordinate affinities $H_i := H(q_i,\tilde{q}_i) > 0$ and global affinity $H := \prod_{i=1}^m H_i$. For any $w_1, w_2 > 0$:
+\begin{enumerate}
+\item \emph{(Exact Weighted Cauchy--Schwarz Hellinger Overlap)}
+\begin{equation}\label{eq:wh}
+\int \min(w_1 p,\, w_2 \tilde{p}) \;\ge\; \Phi_{\mathrm{WH}}(w_1, w_2, H)
+:= \frac{1}{2}\Bigl(w_1 + w_2 - \sqrt{(w_1+w_2)^2 - 4 w_1 w_2 H^2}\Bigr).
+\end{equation}
+Moreover, $\Phi_{\mathrm{WH}}(w_1, w_2, H)$ is monotonically non-decreasing in each of $w_1 > 0$, $w_2 > 0$, and $H \in [0, 1]$.
+\item \emph{(Universal Six-Line Tilted--Jensen Overlap)} Assume each pair $(q_i,\tilde{q}_i)$ is symmetric under an involution swapping $q_i$ and $\tilde{q}_i$, and $H_i \ge e^{-x_i}$ with $\sum_{i=1}^m x_i \le S$. Writing $\kappa := \log(w_1/w_2)$,
+\begin{equation}\label{eq:tj}
+\int \min(w_1 p,\, w_2 \tilde{p}) \;\ge\; \sqrt{w_1 w_2}\,e^{-S}\exp\!\left(-\frac{1}{2}\sqrt{\kappa^2 + 8(e^S - 1)}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part 1.} Since $\min(a,b) = \frac{1}{2}(a+b-|a-b|)$, Cauchy--Schwarz gives
+\begin{align*}
+\Bigl(\int |w_1 p - w_2\tilde{p}|\Bigr)^2
+&= \Bigl(\int |\sqrt{w_1 p} - \sqrt{w_2\tilde{p}}|\cdot(\sqrt{w_1 p} + \sqrt{w_2\tilde{p}})\Bigr)^2 \\
+&\le \Bigl(\int (\sqrt{w_1 p}-\sqrt{w_2\tilde{p}})^2\Bigr)\Bigl(\int (\sqrt{w_1 p}+\sqrt{w_2\tilde{p}})^2\Bigr) \\
+&= (w_1 + w_2)^2 - 4 w_1 w_2 H^2,
+\end{align*}
+yielding~\eqref{eq:wh}. Monotonicity in $H \in [0,1]$ is immediate; for $w_1$, writing $D := \sqrt{(w_1+w_2)^2 - 4 w_1 w_2 H^2}$, we have $\partial_{w_1}\Phi_{\mathrm{WH}} = \frac{1}{2}(1 - (w_1 + w_2(1-2H^2))/D) \ge 0$ because $D^2 - (w_1 + w_2(1-2H^2))^2 = 4 w_2^2 H^2(1-H^2) \ge 0$ (and symmetrically for $w_2$).
+
+\emph{Part 2.} Set $d\Q_i := H_i^{-1}\sqrt{q_i\tilde{q}_i}\,dw_i$, $\Q := \bigotimes_{i=1}^m \Q_i$, $L_i := \log(q_i/\tilde{q}_i)$, and $L := \sum_{i=1}^m L_i$. Then $\int\min(w_1 p, w_2\tilde{p}) = \sqrt{w_1 w_2}\,H\,\E_\Q[e^{-\frac{1}{2}\sqrt{(L+\kappa)^2}}]$. Since $\frac{d^2}{dt^2}e^{-\sqrt{t}/2} = \frac{1+\sqrt{t}}{16 t^{3/2}}e^{-\sqrt{t}/2} > 0$ on $(0,\infty)$, $t \mapsto e^{-\sqrt{t}/2}$ is convex on $[0,\infty)$. By symmetry of $(q_i,\tilde{q}_i)$, the independent variables $L_i$ have mean zero under $\Q_i$, so $\E_\Q[(L+\kappa)^2] = \kappa^2 + \sum_{i=1}^m \E_{\Q_i}[L_i^2]$, and Jensen gives
+\[
+\E_\Q\!\left[e^{-\frac{1}{2}\sqrt{(L+\kappa)^2}}\right] \ge \exp\!\left(-\frac{1}{2}\sqrt{\kappa^2 + \sum_{i=1}^m \E_{\Q_i}[L_i^2]}\right).
+\]
+For any $a,b > 0$ with $u = \log(a/b)$, $a+b-2\sqrt{ab} = 4\sqrt{ab}\sinh^2(u/4) \ge \frac{1}{4}\sqrt{ab}\,u^2$, so $\sqrt{ab}(\log(a/b))^2 \le 4(\sqrt{a}-\sqrt{b})^2$. Integrating yields $H_i \E_{\Q_i}[L_i^2] \le 8(1-H_i)$, hence $\E_{\Q_i}[L_i^2] \le 8(H_i^{-1}-1) \le 8(e^{x_i}-1)$. By convexity of $x \mapsto e^x - 1$ on $[0,\infty)$ (with value $0$ at $0$), $\sum_{i=1}^m (e^{x_i}-1) \le e^S - 1$, proving~\eqref{eq:tj}.
+\end{proof}
+
+\subsection{Three-Line Plancherel--Bernoulli Bound for All Block Dimensions \texorpdfstring{$k \ge 1$}{k >= 1}}
+
+\begin{lemma}[Plancherel--Bernoulli Hellinger Bound on $B_1^k$]\label{lem:plancherel}
+For every $k \ge 1$, let $f_k \in H_0^1(B_1^k)$ be the $L^2$-normalized positive first Dirichlet eigenfunction of $-\Delta$ on $B_1^k \subset \R^k$, with eigenvalue $\lambda_1(B_1^k) = j_{\frac{k}{2}-1,1}^2$, and set $\rho_k(w) := f_k(w)^2\,\one_{|w|<1}$. Then $\rho_k$ is an even, radially symmetric, log-concave probability density supported on $B_1^k$, and for $p_C := (\rho_{k,C})^{\otimes m}$ rescaled to $B_C^k$ and any $h = (h_1,\dots,h_m) \in (\R^k)^m$,
+\begin{equation}\label{eq:plancherel-prod}
+H(p_C, p_C(\cdot - h)) \;\ge\; \Bigl(1 - \frac{j_{\frac{k}{2}-1,1}^2}{2k C^2}\,\|h\|_2^2\Bigr)_+.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the Brascamp--Lieb theorem~\cite{brascamp1976extensions}, $f_k$ is log-concave and positive on $B_1^k$, hence $\rho_k = f_k^2$ is even, radial, and log-concave. Its Dirichlet energy is $\|\nabla f_k\|_2^2 = j_{\frac{k}{2}-1,1}^2$, so by radial symmetry $\|\partial_{h_i} f_k\|_2^2 = \frac{\|h_i\|_2^2}{k}j_{\frac{k}{2}-1,1}^2$. By Plancherel's theorem and $\cos t \ge 1 - t^2/2$,
+\[
+H(\rho_k, \rho_k(\cdot - h_i))
+= \frac{1}{(2\pi)^k}\int_{\R^k} |\widehat{f}_k(\xi)|^2\cos(\xi\cdot h_i)\,d\xi
+\ge \Bigl(1 - \frac{j_{\frac{k}{2}-1,1}^2}{2k}\|h_i\|_2^2\Bigr)_+.
+\]
+Rescaling to $B_C^k$ and applying Bernoulli's inequality $\prod_{i=1}^m (1 - x_i)_+ \ge (1 - \sum_{i=1}^m x_i)_+$ yields~\eqref{eq:plancherel-prod}.
+\end{proof}
+
+\subsection{Exact Closed-Form Ball-Beta \texorpdfstring{$p=2$}{p=2} Hellinger Monotonicity (\texorpdfstring{$k=2$}{k=2} and \texorpdfstring{$k=3$}{k=3})}
+
+For any $k \ge 1$, the polynomial ball-Beta density $q_k^{(2)}(w) := Z_k^{-1}(1 - |w|^2)^2\,\one_{|w|<1}$ on $B_1^k$ is even, radial, and log-concave, with $Z_2 = \pi/3$, $Z_3 = 32\pi/105$, and directional Fisher information $I_{\mathrm{dir}}(q_k^{(2)}) = \frac{16}{k Z_k}\int_{B_1^k}|w|^2\,dw = 2(k+4)$ ($12$ for $k=2$, $14$ for $k=3$).
+
+\begin{lemma}[Exact Closed-Form $H_2(\delta)$ and $H_3(\delta)$ Monotonicity]\label{lem:beta2-hellinger}
+Let $H_k(\delta) := H(q_k^{(2)}, q_k^{(2)}(\cdot - \delta e_1))$ for $\delta \in [0, 2]$.
+\begin{enumerate}
+\item For $k = 2$, writing $\delta = 2\sin\phi$ with $\phi \in [0, \pi/2]$,
+\begin{equation}\label{eq:H2-exact}
+H_2(2\sin\phi) = (1 - 2\phi/\pi)(1 - 6\sin^2\phi)
++ \frac{\sin\phi\cos\phi}{3\pi}(6\cos^4\phi + 44\sin^2\phi - 14\sin^4\phi).
+\end{equation}
+Moreover, $H_2(\delta) \ge e^{-\frac{3}{2}\delta^2}$ for every $\delta \in [0, 1]$.
+\item For $k = 3$,
+\begin{equation}\label{eq:H3-exact}
+H_3(\delta) = \frac{(2-\delta)^4(3\delta^3 + 24\delta^2 + 64\delta + 32)}{512},
+\end{equation}
+and $H_3(\delta) \ge e^{-\frac{7}{4}\delta^2}$ for every $\delta \in [0, 1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Shift $x_1 = u + \delta/2$ on the lens $|u| < \sqrt{1-|y|^2} - \delta/2$, $|y| < \sqrt{1-\delta^2/4}$, where $\sqrt{q_k^{(2)}(w)q_k^{(2)}(w-\delta e_1)} = Z_k^{-1}((1-|y|^2-u^2-\delta^2/4)^2 - \delta^2 u^2)$.
+
+\emph{Part 1 ($k=2$).} Integrating in $u$, substituting $y = \cos\theta$ ($\theta \in [\phi, \pi/2]$, $\sin\phi = \delta/2$), and multiplying by $4/Z_2 = 12/\pi$ evaluates in closed form to~\eqref{eq:H2-exact} (check: $H_2(0) = 1$, $H_2(2) = 0$, $H_2(1) \approx 0.2873$). Differentiating $e^{6\sin^2\phi} H_2(2\sin\phi)$ with respect to $\phi$ gives
+\[
+\frac{d}{d\phi}\bigl(e^{6\sin^2\phi} H_2(2\sin\phi)\bigr)
+= e^{6\sin^2\phi}\,\frac{\sin^2\phi}{\pi}\bigl(64 + 48\sin^2\phi - 144\sin^4\phi + 32\sin^6\phi - 36(\pi - 2\phi)\sin(2\phi)\bigr).
+\]
+For $\delta \in [0, 1]$ we have $\phi \in [0, \pi/6]$ and $s := \sin\phi \in [0, 1/2]$. Using $\phi \ge s$, $\sin(2\phi) = 2s\sqrt{1-s^2} \le 2s(1-s^2/2)$, and $\pi < 355/113$, the factor in parentheses is at least
+\[
+P(s) := 64 + 48s^2 - 144s^4 + 32s^6 - 72(355/113 - 2s)s(1 - s^2/2).
+\]
+Expanding $113 P(s)$ in the Bernstein basis on each of the $8$ dyadic subintervals $[k/16, (k+1)/16]$ ($k = 0,\dots,7$) covering $[0,1/2]$, all $56$ Bernstein coefficients are strictly positive ($\min \ge 0.039823$, verified in \texttt{verify\_zero\_float.py} and constructively in Lean~4.36.0). Hence $e^{6\sin^2\phi}H_2(2\sin\phi)$ is non-decreasing on $[0,\pi/6]$, giving $H_2(\delta) \ge e^{-3\delta^2/2}$ on $[0,1]$. (With Archimedes' bound $22/7$ in place of $355/113$, $P_{22/7}(1/2) = 0$ identically.)
+
+\emph{Part 2 ($k=3$).} Integrating in $t = |y|^2 \in [0, A]$ with $A = 1-(u+\delta/2)^2$ and $B = 1-(u-\delta/2)^2$ gives $\frac{1}{2}A^2 B - \frac{1}{6}A^3$; integrating $2 \cdot \frac{105}{32}(\frac{1}{2}A^2 B - \frac{1}{6}A^3)$ over $u \in [0, 1-\delta/2]$ yields~\eqref{eq:H3-exact}. Differentiating gives
+\[
+H_3'(\delta) + \frac{7}{2}\delta H_3(\delta)
+= \frac{7\,\delta^2(2-\delta)^3(60 - 22\delta - 18\delta^2 - 3\delta^3)}{1024}.
+\]
+For all $\delta \in [0, 1]$, $60 - 22\delta - 18\delta^2 - 3\delta^3 \ge 17 > 0$, hence $\frac{d}{d\delta}(e^{7\delta^2/4}H_3(\delta)) \ge 0$ and $H_3(\delta) \ge e^{-7\delta^2/4}$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:allk} and~\ref{thm:beta2}: \texorpdfstring{$z$}{z}-Shifted Epigraph Lifts}\label{sec:euclidean}
+
+\begin{proposition}[$z$-Shifted Epigraph Signing Criterion]\label{prop:zshift}
+Let $K \subset \R^d$ be bounded, open, and convex, let $p$ be an even log-concave probability density supported on $K$ with $\int_K p|\log p| < \infty$, and fix $a \ge 0$. Set $Z_a := \int_{-3}^3 e^{-a s^2}\,ds$. If for every vector $v_j \in \R^d$ ($j = 1,\dots,n$),
+\begin{equation}\label{eq:zshift-cond}
+\frac{1}{2 Z_a}\int_{-3}^3\int_{-3}^3\int_{\R^d} \min\bigl(e^{-a s_1^2} p(x + s_1 v_j),\, e^{-a s_2^2} p(x + s_2 v_j)\bigr)\,dx\,ds_1\,ds_2 \;\ge\; 2,
+\end{equation}
+then there exist signs $\varepsilon_1,\dots,\varepsilon_n \in \{-1,1\}$ such that $\sum_{j=1}^n \varepsilon_j v_j \in K$.
+\end{proposition}
+
+\begin{proof}
+Set $\mu_a := Z_a^{-1}\int_{-3}^3 a s^2 e^{-a s^2}\,ds \ge 0$. Encode $p$ as the upward open convex epigraph $\mathcal{C}_0 := \{(x,z) \in \R^d \times \R : x \in K,\, z > -\log p(x)\}$ with $d\nu_0 = e^{-z}\,dx\,dz$, so $\nu_0(\mathcal{C}_0) = 1$ and $\pi_x(b_{\mathcal{C}_0}) = 0$. We prove by induction on $r \ge 0$ that for any open convex upward-$z$ epigraph $\mathcal{C} \subset \R^d \times \R \times \R^m$ with finite mass and first moment under $d\nu = e^{-z}\,dx\,dz\,d\eta$ and any vectors $u_1,\dots,u_r$ (with zero $z$- and $\eta$-components) satisfying
+\[
+h_*(\mathcal{C}, u_j) := \frac{1}{2 Z_a \nu(\mathcal{C})}\int_{-3}^3\int_{-3}^3 \nu\bigl((\mathcal{C}-s_1 u_j + a s_1^2 e_z) \cap (\mathcal{C}-s_2 u_j + a s_2^2 e_z)\bigr)\,ds_1\,ds_2 \;\ge\; 2,
+\]
+there exist signs $\varepsilon_1,\dots,\varepsilon_r \in \{-1,1\}$ such that
+\begin{equation}\label{eq:zshift-ind}
+b_{\mathcal{C}} + \sum_{j=1}^r \varepsilon_j u_j + r(\mu_a - a) e_z \;\in\; \mathcal{C}.
+\end{equation}
+For $r = 0$, $b_{\mathcal{C}} \in \mathcal{C}$ since $\mathcal{C}$ is open and convex. For $r \ge 1$, set $u := u_r$ and define the $z$-shifted fiber
+\[
+J_y^{(a)} := \{s \in (-3,3) : y + s u - a s^2 e_z \in \mathcal{C}\}, \qquad \ell_a(y) := |J_y^{(a)}|,
+\]
+and the lifted domain $T := \{(y,h) : 0 < h < \ell_a(y)\}$ with measure $d\tilde{\nu} = d\nu\,dh$. Since $a \ge 0$, $s \mapsto -a s^2$ is concave; combined with the upward-epigraph property of $\mathcal{C}$, convexity implies $(1-\theta)J_{y_1}^{(a)} + \theta J_{y_2}^{(a)} \subseteq J_{(1-\theta)y_1 + \theta y_2}^{(a)}$. Hence $\ell_a$ is concave on its support, and $T$ is an open convex upward-$z$ epigraph. By translation invariance of $d\nu$ along $u$ and scaling $\nu(\mathcal{C} - s u + a s^2 e_z) = e^{-a s^2}\nu(\mathcal{C})$,
+\[
+\tilde{\nu}(T) = \int \ell_a(y)\,d\nu(y) = Z_a\nu(\mathcal{C}),
+\]
+and, keeping the exact $+a s^2 e_z$ shift in the barycenter integral while evenness cancels $-s u$,
+\[
+\int_T y\,d\tilde{\nu} = \int_{-3}^3 e^{-a s^2}\nu(\mathcal{C})\bigl(b_{\mathcal{C}} - s u + a s^2 e_z\bigr)\,ds
+= Z_a\nu(\mathcal{C})\bigl(b_{\mathcal{C}} + \mu_a e_z\bigr).
+\]
+Hence $b_T = (b_{\mathcal{C}} + \mu_a e_z,\, h_*)$ with $h_* = \frac{1}{2 Z_a \nu(\mathcal{C})}\int \ell_a(y)^2\,d\nu(y) = h_*(\mathcal{C}, u) \ge 2$.
+For each $j < r$, let $w = u_j$ and $\bar{w} = (w,0)$. Since $\min(\int_{-3}^3 f_1(s)\,ds, \int_{-3}^3 f_2(s)\,ds) \ge \int_{-3}^3 \min(f_1(s), f_2(s))\,ds$ for $f_i \ge 0$, Fubini's theorem gives
+\[
+\tilde{\nu}\bigl((T - s_1 \bar{w} + a s_1^2 e_z) \cap (T - s_2 \bar{w} + a s_2^2 e_z)\bigr)
+\ge Z_a\,\nu\bigl((\mathcal{C} - s_1 w + a s_1^2 e_z) \cap (\mathcal{C} - s_2 w + a s_2^2 e_z)\bigr),
+\]
+so $h_*(T, \bar{w}) \ge h_*(\mathcal{C}, w) \ge 2$. Applying the induction hypothesis~\eqref{eq:zshift-ind} to $T$ and $\bar{u}_1,\dots,\bar{u}_{r-1}$ yields $\varepsilon_1,\dots,\varepsilon_{r-1} \in \{\pm 1\}$ with
+\[
+(y, h_*) := b_T + \sum_{j=1}^{r-1}\varepsilon_j \bar{u}_j + (r-1)(\mu_a - a) e_z \;\in\; T,
+\]
+where $y = b_{\mathcal{C}} + \sum_{j=1}^{r-1}\varepsilon_j u_j + (\mu_a + (r-1)(\mu_a - a))e_z$. Thus $|J_y^{(a)}| = \ell_a(y) > h_* \ge 2$. Every subinterval of $(-3,3)$ of length strictly greater than $2$ contains $-1$ or $+1$, so there exists $\varepsilon_r \in \{\pm 1\}$ with
+\[
+y + \varepsilon_r u - a e_z = b_{\mathcal{C}} + \sum_{j=1}^r \varepsilon_j u_j + r(\mu_a - a) e_z \;\in\; \mathcal{C},
+\]
+closing the induction. Applying~\eqref{eq:zshift-ind} to $\mathcal{C}_0$ gives $(\sum_{j=1}^n \varepsilon_j v_j,\, \pi_z(b_{\mathcal{C}_0}) + n(\mu_a - a)) \in \mathcal{C}_0$; since $\pi_x(\mathcal{C}_0) = K$, projecting onto $x$ yields $\sum_{j=1}^n \varepsilon_j v_j \in K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:allk} and~\ref{thm:beta2}]
+Apply Proposition~\ref{prop:zshift} to $K = (B_C^k)^m$ and $p_C$. For $|s_1 - s_2| \le 6$ and $C \ge 6$, every block shift satisfies $\delta_i = |s_1-s_2|\|v_{j,i}\|_2/C \le 6/C \le 1$.
+\begin{itemize}
+\item \emph{Theorem~\ref{thm:allk}:} Taking $p_C = (\rho_{k,C})^{\otimes m}$ from Lemma~\ref{lem:plancherel} gives $H \ge (1 - S)_+$ with $S = \frac{j_{\frac{k}{2}-1,1}^2}{2k C^2} t^2$ ($t = |s_1 - s_2|$). For the self-contained closed-form bound at $a = 0$, $1 - \dTV \ge 1 - \sqrt{1 - (1-S)_+^2} \ge 1 - \sqrt{2S} = 1 - \frac{j_{\frac{k}{2}-1,1}}{\sqrt{k}\,C} t$, and integrating against the uniform difference density $\frac{1}{3} - \frac{t}{18}$ on $[0,6]$ gives
+\[
+\int_0^6\Bigl(\frac{1}{3}-\frac{t}{18}\Bigr)\Bigl(1 - \frac{j_{\frac{k}{2}-1,1}}{\sqrt{k}\,C} t\Bigr)\,dt
+= 1 - \frac{2 j_{\frac{k}{2}-1,1}}{\sqrt{k}\,C} \ge \frac{2}{3}
+\iff C \ge 6\,\frac{j_{\frac{k}{2}-1,1}}{\sqrt{k}},
+\]
+requiring zero computational assistance. Retaining the exact $H \ge (1-S)_+$ inside~\eqref{eq:wh} reduces~\eqref{eq:zshift-cond} to a scale-invariant integral in $C\sqrt{k}/j_{\frac{k}{2}-1,1}$ with root $\gamma_{\mathrm{PH}} = 5.745991\ldots$ ($a=0$) and $\gamma_{\mathrm{PH}}^{(z)} < 5.710$ ($a=1/50$). To certify the $z$-shifted double integral rigorously in exact rational arithmetic on $[-3,3]^2$, subdivide $[-3,3]$ into $2N$ intervals of width $h = 3/N$. On each cell $Q_{ij} = [x_i,x_i+h]\times[x_j,x_j+h]$, monotonicity of $\Phi_{\mathrm{WH}}$ in $(w_1,w_2,H)$ (Lemma~\ref{lem:weighted-hellinger-tj}) yields a rigorous cell lower bound using $w_\ell \ge e^{-a\max(x_\ell^2,(x_\ell+h)^2)}$ and splitting $Q_{ij}$ along the diagonal $s_1 - s_2 = (i-j)h$ (into two triangles of area $h^2/2$ with $|s_1-s_2| \le |i-j|h$ and $(|i-j|+1)h$ for $i\ne j$, and into $\{|s_1-s_2|\le h/2\}$ of area $\frac{3}{4}h^2$ plus complement of area $\frac{1}{4}h^2$ for $i=j$). Since $\frac{d^2}{ds^2}e^{-a s^2} = 2a(2a s^2-1)e^{-a s^2} \le 0$ on $[-3,3]$ whenever $18a \le 1$ (satisfied at $a=1/50$), $Z_a$ is rigorously upper-bounded by the midpoint sum $h\sum e^{-a(x_i+h/2)^2}$. Evaluating these exact rational sums with alternating-series brackets for $\pi, j_{0,1}, j_{1,1}$ certifies $9.79$ ($k=2$), $10.45$ ($k=3$), and $11.05$ ($k=4$).
+\item \emph{Theorem~\ref{thm:beta2}:} Taking $p_C = (q_{k,C}^{(2)})^{\otimes m}$ for $k \in \{2,3\}$, Lemma~\ref{lem:beta2-hellinger} gives $H \ge \exp(-\frac{I_k(2)}{8 C^2}(s_1-s_2)^2)$ with $I_2(2) = 12$ and $I_3(2) = 14$. Inserting into~\eqref{eq:wh} at $a = 1/50$ certifies $C \le 239/25 = 9.56$ ($h_* \ge 2.000303$) for $k=2$ and $C \le 207/20 = 10.35$ ($h_* \ge 2.000049$) for $k=3$; inserting into~\eqref{eq:tj} at $a = 0$ certifies $C \le 971/100 = 9.71$ ($h_* \ge 2.000929$).
+\end{itemize}
+\end{proof}
+
+\section{Brunn--Minkowski \texorpdfstring{$k$}{k}-Dimensional Fiber Lifts and Odd Root-of-Unity Discrepancy}\label{sec:udisc}
+
+\subsection{Proof of Theorem~\ref{thm:bm-lift} (Brunn--Minkowski Fiber Epigraph Lift)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bm-lift}]
+Encode $p$ as $\mathcal{C}_0 = \{(x,z) : x \in K,\, z > -\log p(x)\}$ with $d\nu_0 = e^{-z}\,dx\,dz$. We prove by induction on $r \ge 0$ a statement that accommodates arbitrary auxiliary product weights: let $\lambda$ be any nonnegative $\sigma$-finite Borel measure on $\R^m$, set $d\nu(x,z,\eta) := e^{-z}\,dx\,dz\,d\lambda(\eta)$ on $\R^d \times \R \times \R^m$, let $\mathcal{C} \subset \R^d \times \R \times \R^m$ be an open convex set of finite positive $\nu$-mass and finite first moment, and let $u_1,\dots,u_r : \R^k \to \R^d \times \{0\} \times \{0\}$ be linear maps (whose images have zero $z$- and $\eta$-components, so $d\nu$ is invariant under all translations by $u_j(s)$) satisfying
+\[
+\mathcal{O}_{\mathcal{C},\Omega}(u_j) := \frac{1}{V_\Omega^2 \nu(\mathcal{C})}\int_\Omega\int_\Omega \nu\bigl((\mathcal{C} - u_j(s_1)) \cap (\mathcal{C} - u_j(s_2))\bigr)\,ds_1\,ds_2
+\;\ge\; \frac{k+1}{k}\,\alpha(\Omega, S)^{1/k}.
+\]
+We claim there exist $s_1,\dots,s_r \in S$ such that $b_{\mathcal{C}} + \sum_{j=1}^r u_j(s_j) \in \mathcal{C}$.
+
+The base case $r = 0$ is $b_{\mathcal{C}} \in \mathcal{C}$. For $r \ge 1$, set $u := u_r$, define for each $y = (x,z,\eta)$ the open convex fiber
+\[
+J_y := \{s \in \Omega : y + u(s) \in \mathcal{C}\}, \qquad f(y) := \vol_k(J_y) \in [0, V_\Omega],
+\]
+and define the lifted open set $T := \{(y, h) : 0 < h < f(y)^{1/k}\} \subset \R^d \times \R \times \R^{m+1}$ equipped with the product measure
+\[
+d\tilde{\nu}(y, h) := d\nu(y) \cdot k h^{k-1}\one_{h > 0}\,dh
+= e^{-z}\,dx\,dz\,d\tilde{\lambda}(\eta, h),
+\]
+where $d\tilde{\lambda}(\eta,h) := d\lambda(\eta) \cdot k h^{k-1}\one_{h>0}\,dh$ is again a nonnegative $\sigma$-finite Borel measure on $\R^{m+1}$.
+
+\emph{1. Open convexity.} By convexity of $\mathcal{C}$ and $\Omega$ and linearity of $u$, $(1-\theta)J_{y_1} + \theta J_{y_2} \subseteq J_{(1-\theta)y_1 + \theta y_2}$ for $\theta \in (0,1)$. By the Brunn--Minkowski inequality in $\R^k$, $y \mapsto f(y)^{1/k}$ is concave on its positive set (and lower semicontinuous by Fatou's lemma), so $T$ is open and convex.
+
+\emph{2. Mass, exact $y$-barycenter, and height bound.} Since $\int_0^{f(y)^{1/k}} k h^{k-1}\,dh = f(y)$, Fubini's theorem and translation invariance of $d\nu$ along $u(\Omega)$ give
+\[
+\tilde{\nu}(T) = \int f(y)\,d\nu(y) = \int_\Omega \nu(\mathcal{C} - u(s))\,ds = V_\Omega \nu(\mathcal{C}),
+\]
+and, because $\int_\Omega s\,ds = 0$,
+\[
+\int_T y\,d\tilde{\nu} = \int y\,f(y)\,d\nu(y) = \int_\Omega \nu(\mathcal{C})\bigl(b_{\mathcal{C}} - u(s)\bigr)\,ds = V_\Omega \nu(\mathcal{C})\,b_{\mathcal{C}}.
+\]
+Hence $b_T = (b_{\mathcal{C}}, h_*)$ where
+\[
+h_* = \frac{1}{V_\Omega \nu(\mathcal{C})}\int \Bigl(\int_0^{f(y)^{1/k}} k h^k\,dh\Bigr)\,d\nu(y)
+= \frac{k}{k+1}\frac{\int f(y)^{1 + 1/k}\,d\nu(y)}{V_\Omega \nu(\mathcal{C})}.
+\]
+Because $0 \le f(y) \le V_\Omega$ and $k \ge 1$, $(f(y)/V_\Omega)^{1/k} \ge f(y)/V_\Omega$ pointwise, so $f(y)^{1+1/k} \ge V_\Omega^{1/k - 1} f(y)^2$. Integrating and applying Fubini yields
+\[
+h_* \ge \frac{k}{k+1}\,V_\Omega^{1/k}\frac{\int f(y)^2\,d\nu(y)}{V_\Omega^2 \nu(\mathcal{C})}
+= \frac{k}{k+1}\,V_\Omega^{1/k}\,\mathcal{O}_{\mathcal{C},\Omega}(u)
+\ge V_\Omega^{1/k}\,\alpha(\Omega, S)^{1/k}.
+\]
+
+\emph{3. Pointwise contraction of translation losses.} For any vector $w \in \R^d \times \{0\} \times \{0\}$,
+\begin{align*}
+\tilde{\nu}\bigl(T \triangle (T + (w,0))\bigr)
+&= \int |f(y) - f(y-w)|\,d\nu(y) \\
+&\le \int_\Omega \int |\one_{\mathcal{C}}(y+u(s)) - \one_{\mathcal{C}}(y-w+u(s))|\,d\nu(y)\,ds
+= V_\Omega\,\nu\bigl(\mathcal{C}\triangle(\mathcal{C}+w)\bigr).
+\end{align*}
+Dividing by $\tilde{\nu}(T) = V_\Omega\nu(\mathcal{C})$ shows $\mathcal{O}_{T,\Omega}(\bar{u}_j) \ge \mathcal{O}_{\mathcal{C},\Omega}(u_j) \ge \frac{k+1}{k}\alpha(\Omega,S)^{1/k}$ for all $j < r$, where $\bar{u}_j(s) = (u_j(s), 0)$ still has zero $z$- and $(\eta,h)$-components.
+
+\emph{4. Induction step.} By induction applied to $(T, d\tilde{\nu})$, there exist $s_1,\dots,s_{r-1} \in S$ such that $(y, h_*) := b_T + \sum_{j=1}^{r-1}\bar{u}_j(s_j) \in T$. Thus $f(y)^{1/k} > h_* \ge V_\Omega^{1/k}\alpha(\Omega,S)^{1/k}$, i.e., $\vol_k(J_y)/V_\Omega > \alpha(\Omega, S)$, so the open convex set $J_y \subset \Omega$ must contain some $s_r \in S$. Taking $\mathcal{C} = \mathcal{C}_0$ (with $m = 0$) completes the proof.
+\end{proof}
+
+\subsection{Certified Exact-\texorpdfstring{$\Q$}{Q} 3D/4D Branch-and-Bound Avoidance Lemma on Inverted Triangles}
+
+For any odd integer $q \ge 3$, let $a := \lfloor (q+2)/3 \rfloor$. Constructive integer arithmetic (Lean~4.36.0 theorem \texttt{odd\_q\_balanced\_triple}) proves $q \le 3a$ and $7a \le 3q$, so $\theta_q := 2\pi a/q \in [2\pi/3, 6\pi/7]$ and
+\[
+c_q := -\cos\theta_q \in \Bigl[\frac{1}{2},\,\cos\frac{\pi}{7}\Bigr] \subset \Bigl[\frac{1}{2},\,\frac{901}{1000}\Bigr].
+\]
+The balanced triple $p_1 = 1$, $p_2 = e^{i\theta_q}$, $p_3 = e^{-i\theta_q} \in \mu_q$ satisfies $w_1 p_1 + w_2 p_2 + w_3 p_3 = 0$ with positive weights
+\[
+w_1 = \frac{c_q}{1+c_q}, \qquad w_2 = w_3 = \frac{1}{2(1+c_q)}, \qquad w_1 + w_2 + w_3 = 1.
+\]
+At scale $R = 9/2$, define the \emph{centered inverted triangle} $\Omega_q := \conv(A, B, C)$ with $A := -3R w_1 p_1$, $B := -3R w_2 p_2$, $C := -3R w_3 p_3$. Then $A + B + C = 0$, so $\Omega_q$ has barycenter $0$. In barycentric coordinates $(\lambda_A, \lambda_B, \lambda_C)$ on $\Omega_q$, adding $\frac{1}{3}(A+B+C) = 0$ gives
+\[
+p_1 = (a_1, b_1, b_1), \qquad p_2 = (b_2, a_2, b_2), \qquad p_3 = (b_2, b_2, a_2),
+\]
+where $d_1(c) := \frac{2(1+c)}{81\,c}$, $d_2(c) := \frac{4(1+c)}{81}$, $a_i := \frac{1}{3} - 2 d_i$, and $b_i := \frac{1}{3} + d_i$ (so at $c = 1/2$, $d_1 = d_2 = 2/27$, $a_i = 5/27$, and $b_i = 11/27$). Across the entire interval $c \in [1/2, 901/1000]$, we have $d_1(c) \le 2/27 < 1/6$ and $d_2(c) \le \frac{4(1901)}{81000} < 0.094 < 1/6$, so $a_1, a_2, b_1, b_2 > 0$ strictly and $P(c) = \{p_1, p_2, p_3\} \subset \mathrm{int}(\Omega_q)$. Moreover, since $|p_i| = 1$ and $w_1 + w_2 \le \frac{c+1/2}{1+c} < 1$, every vertex of $\Omega_q$ has modulus $3R w_i \le \frac{27}{2}\cdot\frac{901}{1901} < 6.4$, so $\mathrm{diam}(\Omega_q) \le 3R(w_1 + w_2) < 13.5$.
+
+\begin{lemma}[Certified Exact-$\Q$ Avoidance Bound on $\Omega_q$]\label{lem:tri-avoid}
+At $R = 9/2$, for $P(c) := \{p_1(c), p_2(c), p_3(c)\} \subset \mathrm{int}(\Omega_q)$:
+\begin{enumerate}
+\item At $c = 1/2$ ($\mu_3$ inside $-T_{9/2}$), $\alpha(\Omega_3, \mu_3) \le 355/1000$ (tight against the symmetric corner triangle $\{\lambda_A > 11/27\}$ of area ratio $256/729 \approx 0.35117$).
+\item Uniformly for all $c \in [1/2, 901/1000]$, $\alpha(\Omega_q, P(c)) \le 41/100 < 4/9$ (tight against the AM--GM corner-cut complement at $c = \cos(\pi/7)$ of area ratio $1 - 4 b_1^2 \approx 0.40578$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $J \subset \Omega_q$ be any open convex set disjoint from $P(c) = \{p_1, p_2, p_3\}$. By the Hahn--Banach separation theorem applied to $J$ and each point $p_i \notin J$, there exist three closed half-planes $H_1, H_2, H_3$ with $p_i \in \partial H_i$ such that $J \subseteq \Omega_q \cap H_1 \cap H_2 \cap H_3$.
+
+Apply the unique affine isomorphism mapping $\Omega_q$ onto the standard rational simplex $\Delta_{\mathrm{ref}} := \{(x,y) \in \R^2 : x \ge 0,\, y \ge 0,\, x+y \le 1\}$ ($A \mapsto (1,0)$, $B \mapsto (0,1)$, $C \mapsto (0,0)$), which preserves all area ratios ($\Area(S)/\Area(\Delta_{\mathrm{ref}}) = 2\,\Area(S)$) and maps $p_1 \mapsto (a_1, b_1)$, $p_2 \mapsto (b_2, a_2)$, $p_3 \mapsto (b_2, b_2)$. Parametrize all nonzero outward normals $n(t) \in \R^2 \setminus \{0\}$ of half-planes $H_i(t; c) = \{z : n(t)\cdot(z - p_i(c)) \le 0\}$ rationally along the four edges of $\partial[-1,1]^2$ for $t \in [0, 8]$:
+\[
+n(t) = \begin{cases}
+(1, t-1), & t \in [0, 2], \\
+(3-t, 1), & t \in [2, 4], \\
+(-1, 5-t), & t \in [4, 6], \\
+(t-7, -1), & t \in [6, 8].
+\end{cases}
+\]
+Thus $\alpha(\Omega_q, P(c)) \le \sup_{(t_1,t_2,t_3) \in [0,8]^3} 2\,\Area(\Delta_{\mathrm{ref}} \cap H_1(t_1;c) \cap H_2(t_2;c) \cap H_3(t_3;c))$.
+
+\emph{Exact set-theoretic box enclosure.} Fix any 4D box $[c_-, c_+] \times \prod_{i=1}^3 [\alpha_i, \beta_i]$ where each $[\alpha_i, \beta_i]$ lies inside a single edge $[2r, 2r+2]$ of $\partial[-1,1]^2$. Then every $t_i \in [\alpha_i, \beta_i]$ satisfies $n(t_i) = (1-\lambda)n(\alpha_i) + \lambda n(\beta_i)$ for some $\lambda \in [0,1]$, and every $c \in [c_-, c_+]$ satisfies $p_i(c) \in \conv\{p_i(c_-), p_i(c_+)\}$ (since $d_1(c)$ and $d_2(c)$ are monotone in $c$, $p_i(c)$ moves along a straight segment). Define the outward-shifted rational half-planes
+\[
+A_i := \{z : n(\alpha_i)\cdot z \le M_i(\alpha_i)\}, \qquad
+B_i := \{z : n(\beta_i)\cdot z \le M_i(\beta_i)\},
+\]
+where $M_i(t) := \max\{n(t)\cdot p_i(c_-),\, n(t)\cdot p_i(c_+)\}$. If $z \notin A_i \cup B_i$, then $n(\alpha_i)\cdot(z - p_i(c)) > 0$ and $n(\beta_i)\cdot(z - p_i(c)) > 0$, whence their convex combination $n(t_i)\cdot(z - p_i(c)) > 0$ (formalized constructively in Lean~4.36.0 theorem \texttt{halfplane\_convex\_combination\_exclusion}). By contrapositive, for every $c \in [c_-, c_+]$ and every $t_i \in [\alpha_i, \beta_i]$,
+\[
+H_i(t_i; c) \;\subseteq\; U_i := A_i \cup S_i, \qquad S_i := B_i \setminus A_i.
+\]
+Note that $A_i$ and $S_i = B_i \cap A_i^c$ are disjoint convex sets. Therefore:
+\begin{enumerate}
+\item For each $i \in \{1,2,3\}$, $2\,\Area(\Delta_{\mathrm{ref}} \cap U_i) = 2\,\Area(\Delta_{\mathrm{ref}} \cap A_i) + 2\,\Area(\Delta_{\mathrm{ref}} \cap S_i)$ is an exact upper bound (1-factor pruning).
+\item For each pair $i < j$, decomposing $U_i \cap U_j$ into the $4$ disjoint convex polygons $(A_i \cap A_j)$, $(S_i \cap A_j)$, $(A_i \cap S_j)$, $(S_i \cap S_j)$ gives an exact upper bound (2-factor pruning).
+\item Decomposing $U_1 \cap U_2 \cap U_3$ into the $8$ disjoint convex polygons $\bigcap_{i=1}^3 X_i$ with $X_i \in \{A_i, S_i\}$ gives an exact upper bound (3-factor pruning).
+\end{enumerate}
+Every polygon clipping and shoelace area evaluation is performed in exact rational arithmetic (\texttt{fractions.Fraction}, zero floats) inside \texttt{scripts/verify\_zero\_float.py}. Starting from the $4^3 = 64$ edge triples (and $3$ initial $c$-subintervals for Part~2) and adaptively bisecting the coordinate with largest active sliver area (or bisecting $c$ when $\Area(\Delta_{\mathrm{ref}} \cap A_1 \cap A_2 \cap A_3)$ exceeds the target), the branch-and-bound terminates with empty stack in $4{,}690$ nodes for Part~1 ($\le 355/1000$) and $3{,}962$ nodes for Part~2 ($\le 41/100$), unconditionally certifying both bounds across all overlapping, boundary, and degenerate configurations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:udisc}]
+Part~1 follows from Theorem~\ref{thm:beta2} since $\{-1,+1\} \subseteq \mu_{2r}$. For Parts~2 and~3, identify $\C^m \cong (\R^2)^m$, equip $K = (B_C^2)^m$ with the 2D Beta $p=2$ product density $p_C = (q_{2,C}^{(2)})^{\otimes m}$ ($I_{\mathrm{dir}} = 12$), and apply Theorem~\ref{thm:bm-lift} with $k = 2$, $\Omega = \Omega_q$, $S = P(c_q) \subset \mu_q$, and $u_j(s) = s\,C_{\cdot j}$.
+
+For any zero-barycenter triangle $\Omega = \conv(V_0,V_1,V_2)$ ($V_0+V_1+V_2 = 0$), independent uniform points $Z_1, Z_2 \in \Omega$ satisfy $\E[|Z_1|^2] = \frac{1}{12}(|V_0|^2+|V_1|^2+|V_2|^2)$ and hence
+\[
+\E_{\Omega\times\Omega}[|Z_1 - Z_2|^2] = 2\,\E[|Z_1|^2]
+= \frac{3 R^2}{2}(w_1^2 + 2 w_2^2)
+= \frac{243}{16}\,\frac{2 c_q^2 + 1}{(1+c_q)^2}.
+\]
+By Lemma~\ref{lem:beta2-hellinger}, since $\mathrm{diam}(\Omega_q) < 13.5$, for every $C \ge 14$ and every shift $z = z_1 - z_2 \in \Omega_q - \Omega_q$ each block shift has norm $|z|\cdot |C_{ij}|/C \le \mathrm{diam}(\Omega_q)/C < 1$, so $H(p_C, p_C(\cdot - u_j(z))) \ge e^{-S}$ with $S = \frac{12}{8 C^2}|z|^2$, hence $1 - \dTV \ge 1 - \sqrt{1 - e^{-2S}} \ge 1 - \sqrt{2S}$. Because $\frac{d^2}{dS^2}(1 - \sqrt{2S}) = (2S)^{-3/2}/\sqrt{2} > 0$, the function $S \mapsto 1 - \sqrt{2S}$ is convex on $[0,\infty)$, so Jensen's inequality gives the one-line overlap lower bound
+\[
+\mathcal{O}_{p_C, \Omega_q}(u_j) \ge 1 - \sqrt{2\,\E[S]}
+= 1 - \frac{\sqrt{12\,\E[|Z_1-Z_2|^2]}}{2 C}.
+\]
+Setting this at least $\theta_q := \frac{3}{2}\sqrt{\alpha(\Omega_q, S)}$ yields $C \le \frac{\sqrt{12\,\E[|Z_1-Z_2|^2]}}{2(1 - \theta_q)}$.
+At $q = 3$ ($c_3 = 1/2$, $\E[|Z_1-Z_2|^2] = 81/8$), Lemma~\ref{lem:tri-avoid}(1) gives $\theta_3 \le \frac{3}{2}\sqrt{355/1000} < 894/1000$, yielding $\Udisc_3(C) \le 51.87$; subdividing $-T_1$ into $28^2 = 784$ congruent triangles and evaluating exact vertex-to-vertex maximum distances with $1 - \sqrt{1 - e^{-2S}}$ certifies $\Udisc_3(C) \le 254/5 = 50.8$ in \texttt{verify\_zero\_float.py} (numerically, if one conjectures $\alpha(-T_{9/2}, \mu_3) = 256/729$ exactly, the continuum Hellinger integral evaluates to $\approx 44.06$).
+For general odd $q \ge 3$, since $\frac{2c^2+1}{(1+c)^2}$ is strictly increasing for $c \ge 1/2$, substituting $c \le 901/1000$ and $\alpha(\Omega_q, S) \le 41/100$ from Lemma~\ref{lem:tri-avoid}(2) gives $\theta_q < 9605/10000$ and certifies $\Udisc_q(C) \le 145.49 < 146$ uniformly for every integer $q \ge 2$.
+\end{proof}
+
+\section{Formal Verification and Reproducibility}\label{sec:verification}
+
+\sloppy
+All algebraic cores, polynomial positivity certificates, rational quadrature enclosures, and branch-and-bound avoidance trees are independently verified across four artifacts in the public MIT repository \texttt{lluiseriksson/complex-euclidean-root-unity-komlos}:
+\begin{enumerate}
+\item \textbf{AST-audited zero-float certifier (\texttt{scripts/verify\_zero\_float.py}, SHA-256 \texttt{310e24c99fae1151}):} Self-audited via Python's \texttt{ast} module to contain \emph{zero} floating-point literals, \emph{zero} \texttt{float()} calls, and \emph{zero} floating-point imports. Using outward-rounded exact \texttt{fractions.Fraction} interval arithmetic, it certifies: (i) 2D/3D Beta $p=2$ Hellinger monotonicity ($56$ positive Bernstein coefficients on $[0,1/2]$, exact Archimedes $22/7$ zero at $s=1/2$, and 3D polynomial identity); (ii) Machin $\pi$ and alternating-series brackets for $j_{0,1}, j_{1,1}, \cos(\pi/7)$; (iii) monotone triangle-split cell enclosures for $K_{\ell_\infty(\ell_2^2)} \le 9.56$, $K_{\ell_\infty(\ell_2^3)} \le 10.35$, Tilted--Jensen $\le 9.71$, and Plancherel--Bernoulli $9.79, 10.45, 11.05$; and (iv) the complete 3D/4D exact-$\Q$ branch-and-bound trees ($4{,}690$ and $3{,}962$ nodes) certifying $\Udisc_3(C) \le 50.8$ and $\sup_{q\ge 2}\Udisc_q(C) \le 146$.
+\item \textbf{Standalone \texttt{Init}-only Lean~4.36.0 formalization (\texttt{lean/ComplexKomlosCert.lean}):} Compiles under \texttt{lean -DwarningAsError=true} with zero external imports and proves $12$ constructive theorems covering the algebraic and arithmetic cores: weighted Hellinger discriminant and monotonicity identities, Beta $p=2$ Fisher constants, 3D cubic factor positivity, Archimedes exact zero, all $56$ scaled Bernstein positivity checks, exact $\mu_3$ corner/trapezoid comparisons, the universal odd-$q$ triple lemma \texttt{odd\_q\_balanced\_triple}, the exact convex-combination half-plane exclusion lemma \texttt{halfplane\_convex\_combination\_exclusion} underpinning Lemma~\ref{lem:tri-avoid}, and the BnB threshold inequalities. Every theorem passes \texttt{\#print axioms} with \emph{zero} \texttt{sorryAx}, \emph{zero} \texttt{Classical.choice}, \emph{zero} \texttt{Lean.ofReduceBool}, and \emph{zero} \texttt{Lean.trustCompiler}. (The continuous analytic lifts, Brascamp--Lieb log-concavity, and rational BnB/quadrature tree executions are proved analytically in Sections~\ref{sec:analytic}--\ref{sec:udisc} and executed in \texttt{verify\_zero\_float.py}.)
+\item \textbf{Independent 50-digit cross-verification (\texttt{scripts/verify\_mpmath\_iv.py}):} Confirms all six $z$-shifted Euclidean Koml\'os bounds of Theorems~\ref{thm:allk}--\ref{thm:beta2} (Beta $p=2$: $9.52$ for $k=2$, $10.285$ for $k=3$; Tilted--Jensen: $9.65$; Plancherel--Bernoulli: $9.715$ for $k=2$, $10.365$ for $k=3$, $10.95$ for $k=4$) and $\gamma_{\mathrm{PH}} = 5.745991325$ to $50$ decimal digits.
+\item \textbf{Adversarial \texttt{pytest} suite (\texttt{tests/test\_complex\_komlos.py}, 8/8 passing):} Cross-checks closed-form $H_2(\delta)$ and $H_3(\delta)$ against 2D/3D numerical quadrature, validates weighted Hellinger and Tilted--Jensen on random product distributions, checks \texttt{odd\_q\_balanced\_triple} across all odd $q \le 501$, runs concrete complex DFT unitary benchmarks, and includes a negative control confirming breakdown of the corner bound at $R = 3.5 < 2 + \sqrt{6}$.
+\end{enumerate}
+
+\section{Open Problems}\label{sec:open}
+
+\begin{openproblem}[Smoothed Bessel-$K_1$ Finite-Window 2D Fourier Positivity]
+For the 2D ball-Beta density $q_2^{(2)}$, replacing $e^{-|L|/2}$ by the exponentially decaying smoothed minorant $m_\sigma(L) := e^{-\frac{1}{2}\sqrt{L^2+\sigma^2}} \le e^{-|L|/2}$ whose Fourier transform $\widehat{m_\sigma}(\xi) = \frac{\sigma}{\pi\sqrt{\xi^2+1/4}}K_1(\sigma\sqrt{\xi^2+1/4})$ decays like $e^{-\sigma|\xi|}$ allows truncating the Fourier representation at a finite cutoff $\Xi_0 \in [6, 8]$. Numerically, if $A_\delta^{(2,2)}(\xi) \ge \exp(-\frac{3}{2}(1+4\xi^2)\delta^2)$ can be certified on the compact box $[0, 0.72] \times [0, 8]$, this minorant sharpens Complex Koml\'os from $9.52$ down to $\le 8.30$ (and $\le 8.69$ on $[0, 0.70] \times [0, 6]$). Can one prove this finite-window 2D Fourier positivity bound rigorously?
+\end{openproblem}
+
+\begin{openproblem}[Disk-Lift Bounds for Odd $q \ge 5$ and Sharp Constant for $\Udisc_3$]
+While our unified inverted-triangle theorem certifies $\sup_{q\ge 2}\Udisc_q(C) \le 146$, numerical experiments indicate that for every odd $q \ge 5$, lifting directly over the centered disk $B_R^2$ (using all $q$ roots of unity rather than a balanced triple) achieves maximum avoidance ratio equal to the circular cap at distance $\cos(\pi/q)$, which would drop $\Udisc_5(C)$ below $15$ and $\Udisc_q(C)$ toward $10.5$ as $q \to \infty$. Can one certify a disk-avoidance theorem for $\mu_q$ ($q \ge 5$) and determine whether a radial $z$-shift $\phi(s) = -a|s|^2$ on $-T_{9/2}$ lowers $\Udisc_3(C)$ below $35$?
+\end{openproblem}
+
+\begin{openproblem}[Exact Asymptotic Prefactor of $K_{\ell_\infty^m(\ell_2^k)}$]
+Theorem~\ref{thm:allk} establishes $\sqrt{k} \le K_{\ell_\infty^m(\ell_2^k)} \le (2.855 + o(1))\sqrt{k}$, pinning down the exact order $\Theta(\sqrt{k})$ up to a multiplicative factor of $2.855$. Determining the sharp limiting constant $\lim_{k\to\infty} K_{\ell_\infty^m(\ell_2^k)}/\sqrt{k} \in [1, 2.855]$—and whether relaxing real signs $\{\pm 1\}$ to unit-sphere colorings $S^{k-1}$ reduces the growth below $\sqrt{k}$—remains open.
+\end{openproblem}
+
+\begin{thebibliography}{9}
+
+\bibitem{akbas2026tighter}
+E.~Akbas and S.~Sra,
+\emph{Tighter bounds on Koml\'os discrepancy: existence and algorithmic results},
+arXiv:2609.27172 (2026).
+
+\bibitem{banaszczyk1998}
+W.~Banaszczyk,
+\emph{Balancing vectors and Gaussian measures of $n$-dimensional convex bodies},
+Random Structures \& Algorithms \textbf{12} (1998), no.~4, 351--360.
+
+\bibitem{brascamp1976extensions}
+H.~J.~Brascamp and E.~H.~Lieb,
+\emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation},
+J.\ Funct.\ Anal.\ \textbf{22} (1976), no.~4, 366--389.
+
+\bibitem{eriksson2026komlos}
+L.~Eriksson,
+\emph{Sharper All-Dimension Koml\'os Discrepancy Bounds via Log-Concave $z$-Shifted Fiber-Weighted Epigraph Lifts and Two-Sided Cosine-Transform Fourier Enclosures},
+AIRR.SCIENCE, \texttt{ARR-2026-5Q8FWAWMWD8TN986} (2026).
+
+\bibitem{guillen2026complex}
+N.~Guillen and V.~Kobzar,
+\emph{The Koml\'os conjecture for complex discrepancy},
+arXiv:2609.15071 (2026).
+
+\bibitem{guo2026vector}
+Z.~Guo, X.~Fang, and P.~Lu,
+\emph{Vector balancing and the Koml\'os conjecture},
+Preprint (2026).
+
+\end{thebibliography}
+
+\end{document}
